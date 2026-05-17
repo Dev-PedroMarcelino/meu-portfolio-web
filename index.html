@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — Dev Backend</title>
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+
+  <!-- Ícones de tecnologia -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Cursor customizado -->
+<div class="cursor" id="cursor"></div>
+
+<!-- Barra de progresso de scroll -->
+<div id="progress-bar"></div>
+
+<!-- ============================================================
+     NAVEGAÇÃO
+============================================================ -->
+<nav>
+  <a href="#hero" class="nav-logo">DEV.BACKEND</a>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false" type="button">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#formacao">Formação</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- ============================================================
+     Perfil — Foto + Apresentação
+============================================================ -->
+<section id="hero">
+
+  <div class="hero-photo-wrap">
+    <div class="hero-photo-frame">
+      <img src="perfil.cor.png">
+      <span class="hero-label">Backend Developer — futuro full-stack</span>
+    </div>
+  </div>
+
+  <!-- Texto de apresentação -->
+  <div class="hero-info">
+    <p class="hero-tag">Disponível para oportunidades</p>
+
+    <h1 class="hero-name">
+      Pedro Henrique Marcelino
+      <span>Desenvolvedor Backend</span>
+    </h1>
+
+    <p class="hero-bio">
+      Estudante de tecnologia focado no <strong>desenvolvimento backend</strong>,
+      buscando minha primeira oportunidade como <strong>estagiário ou júnior</strong>.
+      Apaixonado por construir sistemas robustos, eficientes e bem estruturados.
+      Comprometido com boas práticas e aprendizado contínuo.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#contato" class="btn btn-primary">Falar comigo</a>
+      <a href="#projetos" class="btn btn-ghost">Ver projetos</a>
+    </div>
+
+    <div class="hero-contacts">
+      <div class="hero-contact-line">
+        <span class="contact-dot"></span>
+        <a href="mailto:pedromarcelinoh7@gmail.com" class="hero-contact-link">
+          <img src="gmail_icon.png" alt="email" class="contact-icon">
+          <span class="contact-text">pedromarcelinoh7@gmail.com</span>
+        </a>
+      </div>
+
+      <div class="hero-contact-line">
+        <span class="contact-dot"></span>
+        <a href="https://www.linkedin.com/in/pedro-henrique-marcelino-" target="_blank" class="hero-contact-link">
+          <img src="linkedin_icon.png" alt="linkedin" class="contact-icon">
+          <span class="contact-text">linkedin.com/in/pedro-henrique-marcelino-</span>
+        </a>
+      </div>
+
+      <div class="hero-contact-line">
+        <span class="contact-dot"></span>
+        <a href="https://github.com/Dev-PedroMarcelino" target="_blank" class="hero-contact-link">
+          <img src="github_icon.png" alt="github" class="contact-icon">
+          <span class="contact-text">https://github.com/Dev-PedroMarcelino</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Indicador de scroll -->
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+
+</section>
+
+<!-- ============================================================
+     SOBRE
+============================================================ -->
+<section id="sobre">
+  <div class="section-header reveal">
+    <span class="section-number">01</span>
+    <h2 class="section-title">Sobre</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="sobre-grid">
+    <div class="sobre-texto reveal reveal-delay-1">
+      <p>
+        Sou um desenvolvedor em formação com foco em <strong>backend</strong>,
+        motivado por criar soluções que resolvem problemas reais de forma eficiente.
+        Tenho experiência com linguagens como <strong>Java, C, JavaScript e SQL</strong>,
+        e estou constantemente expandindo meu repertório técnico.
+      </p>
+      <blockquote class="sobre-detalhe">
+        "A tecnologia é a espinha dorsal da sociedade moderna!"
+      </blockquote>
+      <p>
+        Busco uma vaga de <strong>estágio ou júnior backend</strong> onde possa contribuir,
+        aprender na prática e crescer junto com uma equipe. Tenho facilidade de
+        adaptação, proatividade e gosto por desafios técnicos.
+      </p>
+    </div>
+
+    <div class="sobre-stats reveal reveal-delay-2">
+      <div class="stat-item">
+        <div class="stat-num" data-count="4">0</div>
+        <div class="stat-label">Linguagens em desenvolvimento constante</div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-num" data-count="+10">0</div>
+        <div class="stat-label">Projetos ao longo dos estudos</div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-num" data-count="100">0</div>
+        <div class="stat-label">% foco em backend</div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Vontade de aprender e criar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SKILLS
+     ⚡ Para editar as habilidades, veja SKILLS_DATA em script.js
+============================================================ -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-number">02</span>
+    <h2 class="section-title">Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <p class="skills-intro reveal">// Habilidades técnicas e nível de domínio</p>
+  <div class="skills-grid reveal reveal-delay-1" id="skills-container">
+    <!-- Preenchido dinamicamente por script.js -->
+  </div>
+</section>
+
+<!-- ============================================================
+     STACK
+     ⚡ Para editar as tecnologias, veja STACK_DATA em script.js
+============================================================ -->
+<section id="stack">
+  <div class="section-header reveal">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Stack</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="stack-grid reveal reveal-delay-1" id="stack-container">
+    <!-- Preenchido dinamicamente por script.js -->
+  </div>
+</section>
+
+<!-- ============================================================
+     EXPERIÊNCIA
+     ⚡ Adicione mais .timeline-item conforme necessário
+============================================================ -->
+<section id="experiencia">
+  <div class="section-header reveal">
+    <span class="section-number">04</span>
+    <h2 class="section-title">Experiência</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2022 — Presente</div>
+      <div class="timeline-role">Projetos Pessoais</div>
+      <div class="timeline-company">Desenvolvimento independente</div>
+      <p class="timeline-desc">
+        Desenvolvimento de projetos próprios para praticar, consolidar conhecimentos
+        e desenvolver minhas habilidades técnicas, com foco em backend e tecnologias relacionadas.
+      </p>
+      <div class="timeline-tags">
+        <span class="tag">Java</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">SQL</span>
+        <span class="tag">Git</span>
+        <span class="tag">APIs</span>
+        <span class="tag">Deploy</span>
+        <span class="tag">Domínio</span>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-1">
+      <div class="timeline-date">2022 — 2024</div>
+      <div class="timeline-role">Ensino técnico</div>
+      <div class="timeline-company">ETEC</div>
+      <p class="timeline-desc">
+        Aprendizado prático de desenvolvimento de sistemas durante o ensino médio/técnico, com diversos projetos criados durante o curso.
+      </p>
+      <div class="timeline-tags">
+        <span class="tag">HTML/CSS</span>
+        <span class="tag">Programação web</span>
+        <span class="tag">Banco de dados</span>
+        <span class="tag">Firstore</span>
+        <span class="tag">Uso inteligente de IAs</span>
+      </div>
+    </div>
+
+     <div class="timeline-item reveal reveal-delay-2">
+      <div class="timeline-date">em curso</div>
+      <div class="timeline-role">Ensino superior</div>
+      <div class="timeline-company">FHO</div>
+      <p class="timeline-desc">
+        Aprendendo lógica de programação, estrutura de dados, algoritmos, e desenvolvimento de sistemas avançados durante a graduação em sistemas de informação, diversas experiências com projetos
+          acadêmicos e trabalhos em grupo. Aprofundamento em hardware e software, entendendo o funcionamento interno dos sistemas e aprimorando minhas habilidades técnicas.
+      </p>
+      <div class="timeline-tags">
+        <span class="tag">Algoritmos</span>
+        <span class="tag">Lógica de programação</span>
+        <span class="tag">Modelo de negócios</span>
+        <span class="tag">Estrutura de dados</span>
+        <span class="tag">Trabalho em equipe</span>
+        <span class="tag">Boas práticas</span>
+        <span class="tag">Programação Orientada a Objetos</span>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ============================================================
+     FORMAÇÃO
+     ⚡ Adicione mais .formacao-card conforme necessário
+============================================================ -->
+<section id="formacao">
+  <div class="section-header reveal">
+    <span class="section-number">05</span>
+    <h2 class="section-title">Formação</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="formacao-grid">
+
+    <div class="formacao-card reveal">
+      <div class="formacao-tipo">Bacharel</div>
+      <div class="formacao-curso">Sistemas de informação</div>
+      <div class="formacao-inst">FHO</div>
+      <div class="formacao-periodo">2025 — 2028</div>
+    </div>
+
+    <div class="formacao-card reveal reveal-delay-1">
+      <div class="formacao-tipo">Ensino técnico</div>
+      <div class="formacao-curso">Desenvolvimento de sistemas</div>
+      <div class="formacao-inst">Etec dep Salim Sedeh</div>
+      <div class="formacao-periodo">2022 - 2024</div>
+    </div>
+
+    <div class="formacao-card reveal reveal-delay-2">
+      <div class="formacao-tipo">Curso</div>
+      <div class="formacao-curso">Informática e desenvolvimento de games</div>
+      <div class="formacao-inst">Visual mídia</div>
+      <div class="formacao-periodo">2021</div>
+    </div>
+
+    <div class="formacao-card reveal reveal-delay-3">
+      <div class="formacao-tipo">Certificação</div>
+      <div class="formacao-curso">Fundamentos da programação</div>
+      <div class="formacao-inst">Rocketseat</div>
+      <div class="formacao-periodo">2025</div>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ============================================================
+     PROJETOS
+     ⚡ Adicione mais .projeto-card conforme necessário
+============================================================ -->
+<section id="projetos">
+  <div class="section-header reveal">
+    <span class="section-number">06</span>
+    <h2 class="section-title">Principais projetos</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="projetos-grid">
+
+    <div class="projeto-card reveal">
+      <div class="projeto-num">01</div>
+      <div class="projeto-title">SustentaAI</div>
+      <p class="projeto-desc">
+        Projeto de sustentabilidade que utiliza inteligência artificial para analisar dados de produtos a partir de uma imagem ou descrição e gera um relatório
+        cm dados de impacto ambiental, pegada de carbono, e o descarte correto do produto. Usando uma API do google maps para mostrar pontos de descarte correto próximos ao usuário, e uma API de IA para analisar os dados do produto e gerar o relatório. Desenvolvido em Java, com persistência em Firestore, e deploy na nuvem.
+      </p>
+      <div class="timeline-tags" style="margin-bottom:20px;">
+        <span class="tag">React</span>
+        <span class="tag">NodeJS</span>
+        <span class="tag">APIs</span>
+        <span class="tag">IA</span>
+
+      </div>
+   
+    </div>
+
+    <div class="projeto-card reveal reveal-delay-1">
+      <div class="projeto-num">02</div>
+      <div class="projeto-title">Controle de gastos automatizado</div>
+      <p class="projeto-desc">
+       Automação feita em python para controle de gastos mensais, onde você define seus gastos fixos préviamente e mensalmente o programa te pergunta qual sua fatura no fim do mês
+       e te dá um relatório de quanto você gastou, quanto economizou e quanto lhe resta no fim do mês.
+      </p>
+      <div class="timeline-tags" style="margin-bottom:20px;">
+        <span class="tag">Python</span>
+        <span class="tag">Documentação</span>
+        <span class="tag">Automação</span>
+      </div>
+    </div>
+
+    <div class="projeto-card reveal reveal-delay-2">
+      <div class="projeto-num">03</div>
+      <div class="projeto-title">CRM Protect</div>
+      <p class="projeto-desc">
+        Software criado para a empresa Protect realizar gestão de clientes e materiais, além de ter relatórios de entrada liquida mensal e criação de orçamentos
+      </p>
+      <div class="timeline-tags" style="margin-bottom:20px;">
+        <span class="tag">React</span>
+        <span class="tag">Firestore</span>
+        <span class="tag">Banco de dados</span>
+        <span class="tag">CRM</span>
+        <span class="tag">Gestão empresárial</span>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTATO
+============================================================ -->
+<section id="contato">
+  <div class="reveal">
+    <h2 class="contato-headline">VAMOS<br>TRABALHAR<br>JUNTOS</h2>
+    <p class="contato-sub">Aberto a estágios e vagas júnior em backend</p>
+
+    <div class="contato-links">
+      <a href="mailto:pedromarcelinoh7@gmail.com" class="contato-link"><img src="gmail_icon.png">pedromarcelinoh7@gmail.com</a>
+      <a href="https://linkedin.com/in/pedro-henrique-marcelino-" target="_blank" class="contato-link"><img src="linkedin_icon.png" >LinkedIn</a>
+      <a href="https://github.com/Dev-PedroMarcelino" target="_blank" class="contato-link"><img src="github_icon.png">GitHub</a>
+    </div>
+
+   <!-- Baixar meu curriculo -->
+<a href="#" class="contato-link" id="btn-baixar-cv" data-arquivo="curriculo.pdf">
+  ⬇ Baixar Currículo (PDF)
+</a>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <span>© 2026 — Pedro Henrique Marcelino</span>
+  <span>Leme, SP — Brasil</span>
+  <span>Desenvolvedor Backend</span>
+</footer>
+
+<!-- Script -->
+<script src="script.js"></script>
+
+</body>
+</html>
