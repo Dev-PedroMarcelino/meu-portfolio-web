@@ -342,10 +342,39 @@ nav::after {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
-.hero-contact-line a { color: var(--grey-ultra); text-decoration: none; transition: color .3s; }
-.hero-contact-line a:hover { color: var(--white); }
+.hero-contact-line > * {
+  min-width: 0;
+}
+
+.hero-contact-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--grey-ultra);
+  text-decoration: none;
+  transition: color .3s;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.hero-contact-link:hover { color: var(--white); }
+
+.contact-icon {
+  width: 22px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.contact-text {
+  display: inline;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 .contact-dot {
   width: 4px; height: 4px;
@@ -891,8 +920,30 @@ footer {
   }
   .hero-contact-line {
     justify-content: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     text-align: center;
+  }
+  .hero-contact-link {
+    justify-content: center;
+    padding: 6px;
+  }
+  .contact-text,
+  .contact-dot {
+    display: none;
+  }
+  .hero-contact-line {
+    gap: 10px;
+  }
+  .contact-icon {
+    width: 34px;
+    height: auto;
+  }
+  .hero-contact-link {
+    width: 44px;
+    height: 44px;
+  }
+  .hero-contact-link:hover {
+    filter: brightness(1.05);
   }
   .sobre-grid {
     grid-template-columns: 1fr;
