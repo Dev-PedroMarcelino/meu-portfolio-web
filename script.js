@@ -14,11 +14,16 @@
    Para ADICIONAR uma skill, copie um objeto { } e cole na lista.
 ================================================================ */
 const SKILLS_DATA = [
-  { name: 'Java',        level: 30,  label: 'Iniciante',      dots: 1 },
-  { name: 'C',           level: 55,  label: 'Intermediário',  dots: 3 },
-  { name: 'JavaScript',  level: 55,  label: 'Intermediário',  dots: 3 },
-  { name: 'SQL',         level: 55,  label: 'Intermediário',  dots: 3 },
-  {name: 'HTML/CSS',         level: 65,  label: 'Intermediário',  dots: 3 },
+  { name: 'Java',        level: 45,  label: 'em aprendizado - intermediário',      dots: 3 },
+  { name: 'C',           level: 60,  label: 'Intermediário',  dots: 4 },
+  { name: 'JavaScript',  level: 55,  label: 'Intermediário',  dots: 4 },
+  { name: 'SQL',         level: 55,  label: 'Intermediário',  dots: 4 },
+  {name: 'HTML/CSS',         level: 65,  label: 'Intermediário',  dots: 4 },
+  {name: 'Git',         level: 50,  label: 'Intermediário',  dots: 3 },
+  {name: 'Firestore',         level: 75,  label: 'Intermediário',  dots: 4 },
+  {name: 'APIs',         level: 55,  label: 'Intermediário',  dots: 3 },
+
+
   // ⚡ Adicione mais abaixo:
   // { name: 'Python',      level: 25,  label: 'Iniciante',     dots: 1 },
   // { name: 'Spring Boot', level: 20,  label: 'Aprendendo',    dots: 1 },
@@ -40,10 +45,12 @@ const STACK_DATA = [
   { name: 'C',           icon: 'devicon-c-plain colored',            level: 'intermediário' },
   { name: 'JavaScript',  icon: 'devicon-javascript-plain colored',   level: 'intermediário' },
   { name: 'SQL',         icon: 'devicon-mysql-plain colored',        level: 'intermediário' },
-  { name: 'Git',         icon: 'devicon-git-plain colored',          level: ''              },
-  { name: 'GitHub',      icon: 'devicon-github-original colored',    level: ''              },
-  { name: 'Linux',       icon: 'devicon-linux-plain colored',        level: ''              },
+    { name: 'GitHub',      icon: 'devicon-github-original colored',    level: 'Intermediário'              },
+  { name: 'Firestore',         icon: 'devicon-firebase-plain colored',          level: ''              },
+  { name: 'Eclipse IDE',       icon: 'devicon-eclipse-plain colored',        level: ''              },
   { name: 'VS Code',     icon: 'devicon-vscode-plain colored',       level: ''              },
+  { name: 'Gemini API',     icon: 'devicon-google-plain colored',       level: ''              },
+  
   // ⚡ Adicione mais abaixo:
   // { name: 'Spring',      icon: 'devicon-spring-plain colored',      level: 'aprendendo'   },
   // { name: 'Docker',      icon: 'devicon-docker-plain colored',      level: 'aprendendo'   },
@@ -181,12 +188,59 @@ function initSkillBars() {
 /* ----------------------------------------------------------------
    Contador animado
 ---------------------------------------------------------------- */
+/* ----------------------------------------------------------------
+   Contador animado (Versão Corrigida com Suporte a Strings)
+---------------------------------------------------------------- */
 function animateCount(el, target) {
   let current = 0;
   const step  = target / (1400 / 16);
+  
+  // 1. Pegamos o texto original bruto do atributo (ex: "6+")
+  const textoOriginal = el.getAttribute('data-count');
+  
+  // 2. Descobrimos se a string original contém o caractere "+"
+  const temSinalDeMais = textoOriginal.includes('+');
+
   const timer = setInterval(() => {
     current += step;
-    if (current >= target) { current = target; clearInterval(timer); }
+    
+    if (current >= target) { 
+      current = target; 
+      clearInterval(timer); 
+      
+      // 3. Quando a animação termina, se tinha um "+", nós colocamos ele de volta!
+      el.textContent = temSinalDeMais ? Math.floor(current) + '+' : Math.floor(current);
+      return;
+    }
+    
+    // Enquanto o número estiver subindo, ele exibe apenas o número inteiro
     el.textContent = Math.floor(current);
   }, 16);
 }
+
+//baixar CV:
+
+// 1. Selecionamos o botão de download
+const btnBaixarCv = document.getElementById('btn-baixar-cv');
+
+// 2. Ouvimos o evento de clique
+btnBaixarCv.addEventListener('click', function(event) {
+  // Impede que a página recarregue ou vá para o topo
+  event.preventDefault();
+  
+  // Pegamos o caminho do arquivo que está no HTML
+  const caminhoArquivo = this.getAttribute('data-arquivo');
+  
+  // Criamos um link "fantasma" na memória do computador
+  const linkFantasma = document.createElement('a');
+  
+  // Definimos para onde esse link aponta (o seu PDF)
+  linkFantasma.href = caminhoArquivo;
+  
+  // O TRUQUE: O atributo 'download' força o navegador a baixar em vez de abrir na tela
+  // Você pode passar um texto dentro dele para ser o nome do arquivo baixado
+  linkFantasma.download = 'Pedro_Marcelino_Curriculo.pdf';
+  
+  // Simulamos um clique real nesse link invisível
+  linkFantasma.click();
+});

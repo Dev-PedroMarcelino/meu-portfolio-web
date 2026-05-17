@@ -714,7 +714,7 @@ section { padding: 100px 8%; position: relative; }
   margin-bottom: 16px;
 }
 
-.contato-sub { font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; color: var(--grey-ultra); margin-bottom: 56px; }
+.contato-sub { font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; color: var white; margin-bottom: 56px; }
 
 .contato-links { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; margin-bottom: 80px; }
 
