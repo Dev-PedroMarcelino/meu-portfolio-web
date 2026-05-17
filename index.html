@@ -29,7 +29,12 @@
 ============================================================ -->
 <nav>
   <a href="#hero" class="nav-logo">DEV.BACKEND</a>
-  <ul class="nav-links">
+  <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false" type="button">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <ul class="nav-links" id="nav-links">
     <li><a href="#sobre">Sobre</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#stack">Stack</a></li>
@@ -41,11 +46,10 @@
 </nav>
 
 <!-- ============================================================
-     HERO — Foto + Apresentação
+     Perfil — Foto + Apresentação
 ============================================================ -->
 <section id="hero">
 
-  <!-- Foto (src preenchida via JS com base64) -->
   <div class="hero-photo-wrap">
     <div class="hero-photo-frame">
       <img src="perfil.cor.png">
@@ -389,7 +393,7 @@
       <a href="https://github.com/Dev-PedroMarcelino" target="_blank" class="contato-link"><img src="github_icon.png">GitHub</a>
     </div>
 
-   <!-- O 'data-arquivo' guarda a pasta e o nome do arquivo que será baixado -->
+   <!-- Baixar meu curriculo -->
 <a href="#" class="contato-link" id="btn-baixar-cv" data-arquivo="curriculo.pdf">
   ⬇ Baixar Currículo (PDF)
 </a>

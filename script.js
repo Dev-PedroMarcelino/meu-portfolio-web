@@ -2,17 +2,6 @@
    script.js — Lógica e configurações do portfólio
 ================================================================ */
 
-/* ================================================================
-   ⚡ SKILLS — EDITE AQUI
-   
-   Campos:
-   - name   : nome da habilidade (aparece no card)
-   - level  : porcentagem de domínio de 0 a 100
-   - label  : texto descritivo do nível
-   - dots   : pontos preenchidos (de 5)
-   
-   Para ADICIONAR uma skill, copie um objeto { } e cole na lista.
-================================================================ */
 const SKILLS_DATA = [
   { name: 'Java',        level: 45,  label: 'em aprendizado - intermediário',      dots: 3 },
   { name: 'C',           level: 60,  label: 'Intermediário',  dots: 4 },
@@ -23,23 +12,8 @@ const SKILLS_DATA = [
   {name: 'Firestore',         level: 75,  label: 'Intermediário',  dots: 4 },
   {name: 'APIs',         level: 55,  label: 'Intermediário',  dots: 3 },
 
-
-  // ⚡ Adicione mais abaixo:
-  // { name: 'Python',      level: 25,  label: 'Iniciante',     dots: 1 },
-  // { name: 'Spring Boot', level: 20,  label: 'Aprendendo',    dots: 1 },
-  // { name: 'Git',         level: 65,  label: 'Intermediário', dots: 3 },
 ];
 
-/* ================================================================
-   ⚡ STACK — EDITE AQUI
-   
-   Campos:
-   - name  : nome da tecnologia (texto exibido)
-   - icon  : classe do ícone devicons → https://devicon.dev
-   - level : badge de nível (deixe "" para não exibir)
-   
-   Para ADICIONAR, copie um objeto { } e cole na lista.
-================================================================ */
 const STACK_DATA = [
   { name: 'Java',        icon: 'devicon-java-plain colored',        level: 'iniciante'     },
   { name: 'C',           icon: 'devicon-c-plain colored',            level: 'intermediário' },
@@ -50,22 +24,15 @@ const STACK_DATA = [
   { name: 'Eclipse IDE',       icon: 'devicon-eclipse-plain colored',        level: ''              },
   { name: 'VS Code',     icon: 'devicon-vscode-plain colored',       level: ''              },
   { name: 'Gemini API',     icon: 'devicon-google-plain colored',       level: ''              },
-  
-  // ⚡ Adicione mais abaixo:
-  // { name: 'Spring',      icon: 'devicon-spring-plain colored',      level: 'aprendendo'   },
-  // { name: 'Docker',      icon: 'devicon-docker-plain colored',      level: 'aprendendo'   },
-  // { name: 'Node.js',     icon: 'devicon-nodejs-plain colored',      level: 'básico'       },
-  // { name: 'PostgreSQL',  icon: 'devicon-postgresql-plain colored',  level: 'intermediário'},
 ];
 
 /* ================================================================
    FOTO — nome do arquivo na mesma pasta do index.html
-   ⚡ Renomeie seu arquivo e atualize o valor abaixo se necessário
 ================================================================ */
 const PHOTO_SRC = 'perfil.png';
 
 /* ================================================================
-   RENDERIZAÇÃO — não precisa editar abaixo desta linha
+   RENDERIZAÇÃO
 ================================================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -80,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initProgressBar();
   initReveal();
   initSkillBars();
+  initMobileMenu();
 
 });
 
@@ -184,21 +152,17 @@ function initSkillBars() {
   }, { threshold: 0.2 });
   observer.observe(section);
 }
-
 /* ----------------------------------------------------------------
-   Contador animado
----------------------------------------------------------------- */
-/* ----------------------------------------------------------------
-   Contador animado (Versão Corrigida com Suporte a Strings)
+   Contador animado 
 ---------------------------------------------------------------- */
 function animateCount(el, target) {
   let current = 0;
   const step  = target / (1400 / 16);
   
-  // 1. Pegamos o texto original bruto do atributo (ex: "6+")
+ 
   const textoOriginal = el.getAttribute('data-count');
   
-  // 2. Descobrimos se a string original contém o caractere "+"
+
   const temSinalDeMais = textoOriginal.includes('+');
 
   const timer = setInterval(() => {
@@ -208,14 +172,44 @@ function animateCount(el, target) {
       current = target; 
       clearInterval(timer); 
       
-      // 3. Quando a animação termina, se tinha um "+", nós colocamos ele de volta!
+     
       el.textContent = temSinalDeMais ? Math.floor(current) + '+' : Math.floor(current);
       return;
     }
     
-    // Enquanto o número estiver subindo, ele exibe apenas o número inteiro
+  
     el.textContent = Math.floor(current);
   }, 16);
+}
+
+function initMobileMenu() {
+  const toggle = document.getElementById('nav-toggle');
+  const links  = document.getElementById('nav-links');
+  if (!toggle || !links) return;
+
+  const closeMenu = () => {
+    links.classList.remove('open');
+    toggle.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  };
+
+  const toggleMenu = () => {
+    const isOpen = links.classList.toggle('open');
+    toggle.classList.toggle('open', isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  };
+
+  toggle.addEventListener('click', toggleMenu);
+
+  links.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900) {
+      closeMenu();
+    }
+  });
 }
 
 //baixar CV:
@@ -237,7 +231,6 @@ btnBaixarCv.addEventListener('click', function(event) {
   // Definimos para onde esse link aponta (o seu PDF)
   linkFantasma.href = caminhoArquivo;
   
-  // O TRUQUE: O atributo 'download' força o navegador a baixar em vez de abrir na tela
   // Você pode passar um texto dentro dele para ser o nome do arquivo baixado
   linkFantasma.download = 'Pedro_Marcelino_Curriculo.pdf';
   
